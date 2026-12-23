@@ -76,14 +76,16 @@ $(foreach DEVICE_SKU, b d, \
     $(LOCAL_PATH)/permissions/unavail.android.hardware.nfc.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/sku_$(DEVICE_SKU)/unavail.android.hardware.nfc.xml)
 
 # Power
-$(call soong_config_set,qtipower,tap_to_wake_node,/sys/devices/platform/soc/4a80000.spi/spi_master/spi0/spi0.0/touchscreen/primary/double_tap_enabled)
+$(call soong_config_set,qtipower,tap_to_wake_node,/sys/class/touchscreen/primary/double_tap_enabled)
 
 # Sensors
 PRODUCT_PACKAGES += \
-    sensors.rhodei
+    sensors.moto_ext
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/sensors/hals.conf:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/hals.conf
+
+$(call soong_config_set_bool,moto_sensors,udfps,false)
 
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += $(LOCAL_PATH)
