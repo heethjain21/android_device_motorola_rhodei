@@ -15,9 +15,6 @@ PRODUCT_AAPT_PREBUILT_DPI := xxxhdpi xxhdpi xhdpi hdpi
 # Shipping API level
 PRODUCT_SHIPPING_API_LEVEL := 31
 
-# Device Framework Compatibility Matrix
-DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := $(LOCAL_PATH)/framework_compatibility_matrix.xml
-
 # Inherit from motorola sm6375-common
 $(call inherit-product, device/motorola/sm6375-common/common.mk)
 
@@ -67,10 +64,10 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.nfc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.xml \
     frameworks/native/data/etc/com.nxp.mifare.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/com.nxp.mifare.xml
 
-DEVICE_SKUS := b d dn n
+DEVICE_SKUS := b d
 
 PRODUCT_COPY_FILES += \
-$(foreach DEVICE_SKU, b d, \
+$(foreach DEVICE_SKU, $(DEVICE_SKUS), \
     $(LOCAL_PATH)/permissions/unavail.android.hardware.nfc.hce.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/sku_$(DEVICE_SKU)/unavail.android.hardware.nfc.hce.xml \
     $(LOCAL_PATH)/permissions/unavail.android.hardware.nfc.hcef.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/sku_$(DEVICE_SKU)/unavail.android.hardware.nfc.hcef.xml \
     $(LOCAL_PATH)/permissions/unavail.android.hardware.nfc.uicc.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/sku_$(DEVICE_SKU)/unavail.android.hardware.nfc.uicc.xml \
@@ -94,10 +91,6 @@ PRODUCT_SOONG_NAMESPACES += $(LOCAL_PATH)
 # Lights
 PRODUCT_PACKAGES += \
     android.hardware.light-service.lineage
-
-# WiFi firmware symlinks
-PRODUCT_PACKAGES += \
-    firmware_WCNSS_mot_cfg.ini_symlink
 
 # Inherit from vendor blobs
 $(call inherit-product, vendor/motorola/rhodei/rhodei-vendor.mk)
